@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Для Насти ✨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-grad-1: #fff1eb;
+      --bg-grad-2: #ace0f9;
+      --card-bg: rgba(255, 255, 255, 0.85);
+      --accent: #ff8fa3;
+      --accent-dark: #ff6b81;
+      --text-main: #4a3f46;
+      --text-muted: #7a6b74;
+      --soft-shadow: 0 12px 35px rgba(255, 143, 163, 0.22);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 20px 16px 40px;
+      min-height: 100vh;
+      font-family: 'Nunito', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text-main);
+      background: linear-gradient(135deg, #fff0f3 0%, #ffe5d9 45%, #fde2e4 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      overflow-x: hidden;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 460px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .card {
+      background: var(--card-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-radius: 28px;
+      padding: 26px 22px;
+      box-shadow: var(--soft-shadow);
+      border: 2px solid rgba(255, 255, 255, 0.9);
+      text-align: center;
+      animation: fadeUp 0.8s ease forwards;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h1 {
+      font-family: 'Comfortaa', cursive;
+      font-size: 1.85rem;
+      margin: 0 0 10px;
+      color: #d65a73;
+      line-height: 1.3;
+    }
+
+    h2 {
+      font-family: 'Comfortaa', cursive;
+      font-size: 1.25rem;
+      margin: 0 0 12px;
+      color: #d65a73;
+    }
+
+    p {
+      margin: 0 0 12px;
+      line-height: 1.6;
+      font-size: 1rem;
+      color: var(--text-main);
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    .muted {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    /* Котик-антистресс */
+    .cat-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: pointer;
+      user-select: none;
+      margin: 10px 0 4px;
+    }
+
+    .cat-svg {
+      width: 170px;
+      height: 150px;
+      transition: transform 0.15s ease;
+      filter: drop-shadow(0 8px 16px rgba(214, 90, 115, 0.15));
+    }
+
+    .cat-box:active .cat-svg {
+      transform: scale(0.92) rotate(-2deg);
+    }
+
+    .cat-status {
+      margin-top: 8px;
+      font-weight: 700;
+      color: #d65a73;
+      min-height: 24px;
+      font-size: 0.95rem;
+      transition: opacity 0.3s;
+    }
+
+    /* Блок с цитатами */
+    .quote-display {
+      background: #fff7f9;
+      border: 1.5px dashed #ffb3c1;
+      border-radius: 20px;
+      padding: 18px 16px;
+      min-height: 86px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: #5c4751;
+      margin-bottom: 16px;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    /* Кнопки */
+    .btn {
+      font-family: 'Comfortaa', cursive;
+      font-weight: 700;
+      font-size: 1rem;
+      border: none;
+      border-radius: 50px;
+      padding: 14px 24px;
+      cursor: pointer;
+      width: 100%;
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(255, 107, 129, 0.35);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.96);
+      box-shadow: 0 4px 12px rgba(255, 107, 129, 0.3);
+    }
+
+    .btn-secondary {
+      background: #fff;
+      color: #d65a73;
+      border: 2px solid #ffb3c1;
+      box-shadow: 0 6px 14px rgba(255, 179, 193, 0.25);
+    }
+
+    /* Мини-список */
+    .reminders {
+      text-align: left;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .reminders li {
+      background: #fff7f9;
+      padding: 12px 14px;
+      border-radius: 16px;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Летающие эмодзи */
+    .floating-item {
+      position: fixed;
+      pointer-events: none;
+      font-size: 24px;
+      z-index: 999;
+      animation: floatUp 1.8s ease-out forwards;
+    }
+
+    @keyframes floatUp {
+      0% {
+        opacity: 1;
+        transform: translateY(0) scale(0.7) rotate(0deg);
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(-160px) scale(1.3) rotate(20deg);
+      }
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 8px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- Приветствие -->
+    <div class="card">
+      <h1>Настя, ты не одна 🤍</h1>
+      <p>Я знаю, что сейчас непростой период, и иногда всё наваливается сразу. Эта маленькая страничка здесь, чтобы напомнить тебе кое-что важное: <b>ты невероятно сильная, добрая и обязательно со всем справишься.</b></p>
+      <p class="muted">Сделай глубокий вдох. Сейчас можно просто выдохнуть и погладить котика.</p>
+
+      <div class="cat-box" id="catBox" aria-label="Погладить котика">
+        <!-- Милый SVG-котик -->
+        <svg class="cat-svg" viewBox="0 0 200 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Хвостик -->
+          <path d="M148 135 C175 130, 182 100, 165 88" stroke="#f7b2ad" stroke-width="14" stroke-linecap="round"/>
+          <!-- Тело -->
+          <ellipse cx="100" cy="128" rx="54" ry="40" fill="#ffffff" stroke="#f7b2ad" stroke-width="4"/>
+          <!-- Лапки -->
+          <ellipse cx="78" cy="160" rx="14" ry="9" fill="#ffffff" stroke="#f7b2ad" stroke-width="3.5"/>
+          <ellipse cx="122" cy="160" rx="14" ry="9" fill="#ffffff" stroke="#f7b2ad" stroke-width="3.5"/>
+          <!-- Голова -->
+          <ellipse cx="100" cy="76" rx="48" ry="39" fill="#ffffff" stroke="#f7b2ad" stroke-width="4"/>
+          <!-- Ушки -->
+          <path d="M62 52 L54 18 L86 40 Z" fill="#ffffff" stroke="#f7b2ad" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M65 48 L60 28 L79 42 Z" fill="#ffccd5"/>
+          <path d="M138 52 L146 18 L114 40 Z" fill="#ffffff" stroke="#f7b2ad" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M135 48 L140 28 L121 42 Z" fill="#ffccd5"/>
+          <!-- Щёчки -->
+          <ellipse cx="74" cy="84" rx="9" ry="5" fill="#ffb3c1" opacity="0.7"/>
+          <ellipse cx="126" cy="84" rx="9" ry="5" fill="#ffb3c1" opacity="0.7"/>
+          <!-- Глазки (довольные дуги) -->
+          <path d="M77 72 Q84 65 91 72" stroke="#4a3f46" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+          <path d="M109 72 Q116 65 123 72" stroke="#4a3f46" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+          <!-- Носик и ротик -->
+          <path d="M96 79 L104 79 L100 84 Z" fill="#ff8fa3"/>
+          <path d="M100 84 Q95 90 90 86" stroke="#4a3f46" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+          <path d="M100 84 Q105 90 110 86" stroke="#4a3f46" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+          <!-- Усики -->
+          <line x1="46" y1="78" x2="66" y2="80" stroke="#c9b6bc" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="48" y1="88" x2="67" y2="86" stroke="#c9b6bc" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="154" y1="78" x2="134" y2="80" stroke="#c9b6bc" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="152" y1="88" x2="133" y2="86" stroke="#c9b6bc" stroke-width="2.5" stroke-linecap="round"/>
+          <!-- Сердечко на пузике -->
+          <path d="M100 132 C100 132, 88 122, 88 116 C88 112, 92 109, 95.5 109 C98 109, 99.5 111, 100 112.5 C100.5 111, 102 109, 104.5 109 C108 109, 112 112, 112 116 C112 122, 100 132, 100 132 Z" fill="#ff8fa3"/>
+        </svg>
+        <div class="cat-status" id="catStatus">Нажми на котика, чтобы погладить 🐾</div>
+      </div>
+    </div>
+
+    <!-- Генератор поддержки -->
+    <div class="card">
+      <h2>Копилка тёплых слов ✨</h2>
+      <div class="quote-display" id="quoteBox">
+        Нажми на кнопку ниже, когда понадобится немного поддержки
+      </div>
+      <button class="btn" id="newQuoteBtn">Хочу тёплое слово 💌</button>
+    </div>
+
+    <!-- Напоминания -->
+    <div class="card">
+      <h2>Маленький чек-лист на сегодня 🌸</h2>
+      <ul class="reminders">
+        <li><span>🍵</span><span>Выпей стакан воды или вкусного тёплого чая.(Вино пока лучше исключить, как белое,так и красное)</span></li>
+        <li><span>🫂</span><span>Не ругай себя за усталость — отдыхать важно.</span></li>
+        <li><span>🥄</span><span>Можешь ударить меня ложкой по лбу,если тебе станет легче.</span></li>
+        <li><span>🌤️</span><span>Даже самые тёмные тучи обязательно проходят.</span></li>
+        <li><span>🐱</span><span>В жизни еше будут моменты, когда ты вновь сможешь улыбаться.</span></li>
+      </ul>
+      <div style="margin-top: 18px;">
+        <button class="btn btn-secondary" id="hugBtn">Получить виртуальные обнимашки 🤍</button>
+      </div>
+    </div>
+
+    <footer>
+      Сделано с теплом специально для anasstasizzzz 🐾
+    </footer>
+  </div>
+
+  <script>
+    const quotes = [
+      "Всё наладится. Может быть, не сегодня, но обязательно.",
+      "Ты уже пережила 100% своих самых трудных дней. Это огромная сила!",
+      "Можно не быть идеальной и не успевать всё сразу. Ты и так большая молодец.",
+      "Рядом всегда есть люди, которым ты очень дорога. Я один из них 🤍",
+      "Дай себе немного времени. Даже цветочкам нужно время, чтобы распуститься.",
+      "Ты заслуживаешь самого нежного отношения к себе, особенно сейчас.",
+      "Этот сложный этап — просто глава, а не вся книга. Впереди будет светлее!",
+      "У тебя потрясающая улыбка. Береги себя и не торопись.",
+      "Если сегодня хватило сил только проснуться и выпить чай — это уже победа.",
+      "Обнимаю крепко-крепко, через экран! Всё будет хорошо 🐾"
+    ];
+
+    const purrMessages = [
+      "Мур-р-р... Настя, ты чудо! 😻",
+      "Мурр! Всё обязательно будет хорошо 🤍",
+      "Котик передаёт тебе лучик тепла ✨",
+      "Мур-мяу! Не грусти, я с тобой 🐾",
+      "Ещё погладь! Это снимает стресс 🥰"
+    ];
+
+    const catBox = document.getElementById('catBox');
+    const catStatus = document.getElementById('catStatus');
+    const quoteBox = document.getElementById('quoteBox');
+    const newQuoteBtn = document.getElementById('newQuoteBtn');
+    const hugBtn = document.getElementById('hugBtn');
+
+    let lastQuoteIndex = -1;
+
+    function spawnFloating(emoji, x, y) {
+      const el = document.createElement('div');
+      el.className = 'floating-item';
+      el.textContent = emoji;
+      el.style.left = (x - 12 + (Math.random() * 40 - 20)) + 'px';
+      el.style.top = (y - 12) + 'px';
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 1800);
+    }
+
+    catBox.addEventListener('click', (e) => {
+      if (navigator.vibrate) navigator.vibrate(25);
+      const msg = purrMessages[Math.floor(Math.random() * purrMessages.length)];
+      catStatus.textContent = msg;
+
+      const rect = catBox.getBoundingClientRect();
+      const x = e.clientX || (rect.left + rect.width / 2);
+      const y = e.clientY || (rect.top + rect.height / 2);
+
+      const emojis = ['🐾', '🤍', '💕', '✨', '🐱'];
+      for (let i = 0; i < 4; i++) {
+        spawnFloating(emojis[Math.floor(Math.random() * emojis.length)], x, y);
+      }
+    });
+
+    newQuoteBtn.addEventListener('click', () => {
+      let idx;
+      do {
+        idx = Math.floor(Math.random() * quotes.length);
+      } while (idx === lastQuoteIndex && quotes.length > 1);
+      lastQuoteIndex = idx;
+
+      quoteBox.style.opacity = '0';
+      quoteBox.style.transform = 'scale(0.96)';
+      setTimeout(() => {
+        quoteBox.textContent = quotes[idx];
+        quoteBox.style.opacity = '1';
+        quoteBox.style.transform = 'scale(1)';
+      }, 150);
+    });
+
+    hugBtn.addEventListener('click', (e) => {
+      if (navigator.vibrate) navigator.vibrate([30, 40, 30]);
+      const emojis = ['🫂', '🤍', '💖', '🌸', '🐱', '✨'];
+      const width = window.innerWidth;
+      const height = window.innerHeight;
+      for (let i = 0; i < 18; i++) {
+        setTimeout(() => {
+          spawnFloating(
+            emojis[Math.floor(Math.random() * emojis.length)],
+            Math.random() * width,
+            height * 0.75 + Math.random() * 120
+          );
+        }, i * 50);
+      }
+      hugBtn.textContent = 'Обнял крепко-крепко! 🤍';
+      setTimeout(() => {
+        hugBtn.textContent = 'Получить виртуальные обнимашки 🤍';
+      }, 2500);
+    });
+  </script>
+</body>
+</html>
